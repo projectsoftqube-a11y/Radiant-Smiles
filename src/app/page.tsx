@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Areas } from "@/components/sections/home/Areas";
 import { Doctors } from "@/components/sections/home/Doctors";
 import { Emergency } from "@/components/sections/home/Emergency";
@@ -19,7 +20,11 @@ import { homeAreas, homeFaqs, homeMeta, homeServices } from "@/content/pages/hom
 import { dentistEntity, dentistPeople, faqPage, graph, webPageEntity, websiteEntity } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
-export const metadata = buildMetadata(homeMeta);
+export const metadata: Metadata = {
+  ...buildMetadata(homeMeta),
+  // Google Business Profile website verification (user, 14 Dec 2026): homepage <head> only
+  other: { "business-profile-verification": "y3IOMeJRwJ3XMsmHZ96yIojPTA-ribdIKrFNeoK1hv8" },
+};
 
 /** Handoff 3a: the only page that carries the full Dentist entity. */
 const coreSchema = graph(
