@@ -32,7 +32,7 @@ export default async function BlogPostPage({ params }: Props) {
   const path = postPath(post.slug);
   const crumbs = [...blogCrumbs, { name: post.title, path }];
   const image = postImage(post.slug);
-  // WordPress stored local Yardley time; add its UTC offset (EST in December, when all were published)
+  // Dates are Yardley time without an offset; add it (EST: every post is dated in December)
   const published = /[+-]\d\d:\d\d$|Z$/.test(post.date) ? post.date : `${post.date}-05:00`;
 
   /** WebPage + BreadcrumbList + BlogPosting (part of the hub's Blog node) */
