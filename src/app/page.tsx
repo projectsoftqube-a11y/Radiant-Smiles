@@ -23,9 +23,13 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = {
   ...buildMetadata(homeMeta),
   // Google Business Profile website verification (user, 14 Dec 2026): homepage <head> only.
-  // The second tag was issued for www.radiant-smiles.com; both are kept.
+  // The second tag was issued for www.radiant-smiles.com; the third added by the user on 22 Dec 2026. All are kept.
   other: {
-    "business-profile-verification": ["y3IOMeJRwJ3XMsmHZ96yIojPTA-ribdIKrFNeoK1hv8", "ZY6W2owBhMicERodWlNH1XclM-LLiX2-cPWrWrK3AJA"],
+    "business-profile-verification": [
+      "y3IOMeJRwJ3XMsmHZ96yIojPTA-ribdIKrFNeoK1hv8",
+      "ZY6W2owBhMicERodWlNH1XclM-LLiX2-cPWrWrK3AJA",
+      "xKc4XcxC9Z29QbNb2E7tHdli1M0NDr9rGA-5U7G9Ou0",
+    ],
   },
 };
 
