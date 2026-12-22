@@ -6,7 +6,7 @@ export const posts: BlogPost[] = [
     "slug": "welcome-to-your-dentist-in-yardley",
     "title": "Welcome to Your Dentist in Yardley",
     "topic": "start",
-    "date": "2025-12-06T02:24:01",
+    "date": "2026-12-21T00:00:00",
     "excerpt": "Here at Radiant Smiles, we understand the importance of having a dental practice that provides you with exceptional care.",
     "description": "Here at Radiant Smiles, we understand the importance of having a dental practice that provides you with exceptional care.",
     "blocks": [
@@ -18,6 +18,9 @@ export const posts: BlogPost[] = [
       },
       {
         "p": "Our practice provides general dentistry services including the prevention, diagnosis, and treatment of a wide variety of conditions and diseases that affect your teeth, gums, and oral health."
+      },
+      {
+        "p": "We’re open six days a week, including Saturdays, with same-day emergency slots every business day. New here? See [what to expect at your first visit](/patient-information/new-patients/)."
       },
       {
         "h2": "Our Practice’s Mission:"
@@ -44,7 +47,7 @@ export const posts: BlogPost[] = [
     "slug": "what-to-expect-with-teeth-whitening-in-yardley",
     "title": "What to Expect with Teeth Whitening in Yardley",
     "topic": "cosmetic",
-    "date": "2025-12-06T02:23:12",
+    "date": "2026-12-20T00:00:00",
     "excerpt": "Teeth whitening, or simply bleaching, is a straightforward, non-invasive dental solution for changing the color of natural tooth enamel, and to…",
     "description": "Teeth whitening, or simply bleaching, is a straightforward, non-invasive dental solution for changing the color of natural tooth enamel, and to enhance…",
     "blocks": [
@@ -75,6 +78,9 @@ export const posts: BlogPost[] = [
         "p": "Teeth usually don’t get discolored uniformly. So your dentist will come up with an appropriate strategy to whiten each tooth sufficiently to give you a uniform smile. This means that you can also choose to whiten only one or two teeth, or more."
       },
       {
+        "p": "Our Yardley office uses custom-made trays and a gel you wear at home for about 3 to 4 hours a night, for one to two weeks. If your teeth feel sensitive, tell us."
+      },
+      {
         "h2": "Final Note"
       },
       {
@@ -89,7 +95,7 @@ export const posts: BlogPost[] = [
     "slug": "affordable-dentist-in-my-area-yardley",
     "title": "Affordable Dentist In My Area, Yardley",
     "topic": "start",
-    "date": "2025-12-06T02:22:06",
+    "date": "2026-12-18T00:00:00",
     "excerpt": "Getting affordable dental care is important to help you save costs on taking care of your own dental health and oral hygiene.",
     "description": "Getting affordable dental care is important to help you save costs on taking care of your own dental health and oral hygiene.",
     "blocks": [
@@ -115,6 +121,9 @@ export const posts: BlogPost[] = [
         "p": "If you’re searching for an [affordable dentist](/family-dentistry/) who will not only offer reliable, high-quality care but also manage to keep your smile bright and healthy, then call our office today. We offer affordable, reliable, and highly professional dental services. From dental exams to routine teeth cleanings, teeth whitening, and other dental procedures, we offer quality treatments at an affordable price."
       },
       {
+        "p": "No dental insurance? Ask about our new patient visit and our in-office membership plan, or compare your [insurance and payment options](/patient-information/insurance-payment-options/) before you book."
+      },
+      {
         "p": "Call our office today to discuss possible payment plans and financing options."
       }
     ]
@@ -123,7 +132,7 @@ export const posts: BlogPost[] = [
     "slug": "affordable-toothache-relief-treatment-near-me-yardley",
     "title": "Affordable Toothache Relief & Treatment Near Me, Yardley",
     "topic": "emergencies",
-    "date": "2025-12-06T02:20:47",
+    "date": "2026-12-16T00:00:00",
     "excerpt": "Toothaches are usually the result of tooth trauma or a dental condition, such as a cracked tooth, dental cavity, advanced gum disease, an exposed…",
     "description": "Toothaches are usually the result of tooth trauma or a dental condition, such as a cracked tooth, dental cavity, advanced gum disease, an exposed tooth…",
     "blocks": [
@@ -167,7 +176,10 @@ export const posts: BlogPost[] = [
         ]
       },
       {
-        "p": "The most important step is to visit a dentist for an [examination](/preventative-care/teeth-cleaning-and-check-ups/)of the mouth and teeth. An appropriate treatment may be suggested from that point."
+        "p": "If your face is swollen, hold a cold compress against your cheek until you’re seen. For swelling or fever, call us and ask for a [same-day emergency appointment](/emergency-dentistry/)."
+      },
+      {
+        "p": "The most important step is to visit a dentist for an [examination](/preventative-care/teeth-cleaning-and-check-ups/) of the mouth and teeth. An appropriate treatment may be suggested from that point."
       }
     ]
   },
@@ -175,7 +187,7 @@ export const posts: BlogPost[] = [
     "slug": "general-dental-care-near-me-in-yardley",
     "title": "General Dental Care Near Me in Yardley",
     "topic": "checkups",
-    "date": "2025-12-06T02:18:31",
+    "date": "2026-12-14T00:00:00",
     "excerpt": "When considering the foundation of a healthy lifestyle, dental care is paramount.",
     "description": "When considering the foundation of a healthy lifestyle, dental care is paramount.",
     "blocks": [
@@ -197,6 +209,9 @@ export const posts: BlogPost[] = [
         "p": "Understanding the importance of these treatments underscores the connection between oral health and general well-being. Implementing regular dental care routines significantly reduces the risk of developing conditions that can impact your body’s overall health, emphasizing the importance of oral hygiene in maintaining a healthy lifestyle."
       },
       {
+        "p": "Between visits, brush twice a day with a soft toothbrush and fluoride toothpaste, and floss once a day. Our [oral hygiene tips](/preventative-care/oral-hygiene/) show you how to do both properly."
+      },
+      {
         "p": "By opting for gentle dental care treatments near you, you’re taking a vital step towards enhancing your health. These treatments, designed with patient comfort and efficacy in mind, ensure that maintaining your oral health is a stress-free and beneficial process."
       },
       {
@@ -214,7 +229,7 @@ export const posts: BlogPost[] = [
     "slug": "general-dental-exam-in-yardley",
     "title": "General Dental Exam in Yardley",
     "topic": "checkups",
-    "date": "2025-12-06T02:17:40",
+    "date": "2026-12-12T00:00:00",
     "excerpt": "The cornerstone of maintaining a radiant and healthy smile lies in the thoroughness of dental exams.",
     "description": "The cornerstone of maintaining a radiant and healthy smile lies in the thoroughness of dental exams.",
     "blocks": [
@@ -233,6 +248,9 @@ export const posts: BlogPost[] = [
           "**Evaluation of Existing Dental Work:** Checking fillings, crowns, bridges, and any other previous dental work to ensure they are in good condition and functioning properly.",
           "**Gum Health Assessment:** Measuring the depth of the spaces between your teeth and gums to detect any signs of gum disease, which can be an indicator of systemic health issues like diabetes and heart disease."
         ]
+      },
+      {
+        "p": "Have you had dental X-rays in the past 12 months? Bring them along or tell us when you book, because we can use X-rays from another office if they’re recent enough."
       },
       {
         "p": "Following the detailed exam, a personalized treatment plan is crafted to address any identified issues, incorporating treatments such as:"
@@ -262,7 +280,7 @@ export const posts: BlogPost[] = [
     "slug": "preventive-dental-treatments-near-me-in-yardley",
     "title": "Preventive Dental Treatments Near Me in Yardley",
     "topic": "checkups",
-    "date": "2025-12-06T02:16:08",
+    "date": "2026-12-10T00:00:00",
     "excerpt": "A radiant smile is often the first thing noticed in social interactions, serving as a symbol of health, happiness, and confidence.",
     "description": "A radiant smile is often the first thing noticed in social interactions, serving as a symbol of health, happiness, and confidence.",
     "blocks": [
@@ -286,6 +304,9 @@ export const posts: BlogPost[] = [
       },
       {
         "p": "By incorporating these treatments into your routine dental care, you not only maintain your oral health but also boost your confidence through a more attractive smile."
+      },
+      {
+        "p": "Some teeth need extra protection. [Dental sealants](/preventative-care/dental-sealants/) cover the grooves of the back teeth, where food gets trapped, and [fluoride treatment](/preventative-care/fluoride/) helps enamel resist decay."
       },
       {
         "h2": "The impact of a confident smile"
@@ -318,7 +339,7 @@ export const posts: BlogPost[] = [
     "slug": "natural-looking-dental-crowns-in-yardley",
     "title": "Natural Looking Dental Crowns in Yardley",
     "topic": "implants",
-    "date": "2025-12-06T02:12:29",
+    "date": "2026-12-08T00:00:00",
     "excerpt": "A dental crown refers to a cap that is bonded over the entire surface of a damaged tooth to encapsulate the portion of the tooth above the gums.",
     "description": "A dental crown refers to a cap that is bonded over the entire surface of a damaged tooth to encapsulate the portion of the tooth above the gums.",
     "blocks": [
@@ -356,6 +377,9 @@ export const posts: BlogPost[] = [
         "p": "Metal crowns are primarily used to repair back teeth because they’re strong and highly resistant, and they’re not visible when smiling, which makes aesthetics less of a concern. But they may not be suitable for people who’re allergic to metals or those with aesthetic concerns."
       },
       {
+        "p": "At our Yardley office, a crown usually takes two visits: one to shape the tooth and fit a temporary crown, and one to adjust and cement the finished crown."
+      },
+      {
         "p": "To learn more about [dental crowns in Yardley](/restorative-dentistry/dental-crowns/), please contact us today."
       }
     ]
@@ -364,7 +388,7 @@ export const posts: BlogPost[] = [
     "slug": "dental-implants-associated-costs-in-yardley",
     "title": "Dental Implant Costs in Yardley",
     "topic": "implants",
-    "date": "2025-12-06T02:10:48",
+    "date": "2026-12-06T00:00:00",
     "excerpt": "Many dental professionals today consider dental implants as the standard of care for tooth replacement.",
     "description": "Many dental professionals today consider dental implants as the standard of care for tooth replacement.",
     "blocks": [
@@ -382,6 +406,9 @@ export const posts: BlogPost[] = [
           "Cost of the replacement crown",
           "Complexity of your case – affects cost of dental services and dental materials consumed"
         ]
+      },
+      {
+        "p": "Our current implant offer includes a free consultation and second opinion, so you can ask about the full cost before you commit. You’ll find it with our other [special offers](/special-offers/)."
       },
       {
         "h2": "Costs Associated with Complex Dental Implants"
@@ -416,9 +443,9 @@ export const posts: BlogPost[] = [
     "slug": "best-candidate-for-dental-implants-in-yardley",
     "title": "Candidates for Dental Implants in Yardley",
     "topic": "implants",
-    "date": "2025-12-06T02:06:58",
+    "date": "2026-12-04T00:00:00",
     "excerpt": "A dental implant refers to a biocompatible fixture that is surgically placed into the jawbone underneath an area with missing teeth, so it can fuse…",
-    "description": "A dental implant refers to a biocompatible fixture that is surgically placed into the jawbone underneath an area with missing teeth, so it can fuse with the…",
+    "description": "A dental implant refers to a biocompatible fixture that is surgically placed into the jawbone underneath an area with missing teeth, so it can fuse with…",
     "blocks": [
       {
         "p": "A dental implant refers to a biocompatible fixture that is surgically placed into the jawbone underneath an area with missing teeth, so it can fuse with the bone to provide a strong and sturdy artificial tooth root that can support the replacement tooth. Your dentist may recommend dental implant placement for a replacement tooth in order to:"
@@ -447,6 +474,9 @@ export const posts: BlogPost[] = [
       },
       {
         "p": "If you’re considering getting a dental implant, you should visit your dentist to find out whether you’re a suitable candidate for the treatment. This will depend on the position of the missing tooth in your mouth; the quality and quantity of jawbone in the area with the gap; and your general health. But most adults can successfully get implants if the necessary preparations are made through additional dental procedures and/or a change in your lifestyle habits."
+      },
+      {
+        "p": "At your evaluation, the dentist reviews your health history and takes X-rays and, where needed, a 3D scan that shows the height and width of the bone."
       },
       {
         "p": "Please visit your dentist to learn more about [dental implants in Yardley](/restorative-dentistry/dental-implants/) and how they can help to restore the function and aesthetic of your mouth."

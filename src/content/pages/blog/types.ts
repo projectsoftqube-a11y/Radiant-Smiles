@@ -7,7 +7,7 @@ export type BlogPost = {
   slug: string;
   title: string;
   topic: TopicKey;
-  /** ISO date and time the post was published on the old site */
+  /** ISO publish date and time, Yardley time (set in tools/convert_blog.py) */
   date: string;
   /** One-line excerpt for the cards (the post's first sentence) */
   excerpt: string;

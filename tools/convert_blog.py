@@ -16,7 +16,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MIRROR = Path(r"E:\Wordpress Project Backup\Radiant Smiles Old Site Backup\site-mirror\blog")
-POSTS_JSON = Path(r"E:\Wordpress Project Backup\Radiant Smiles Old Site Backup\wp-export\json\posts.json")
 OUT = ROOT / "src" / "content" / "pages" / "blog" / "posts.ts"
 
 # Launch list (blog hub content file), with the topic each post sits under
@@ -45,6 +44,66 @@ TITLES = {
     "affordable-toothache-relief-treatment-near-me-yardley": "Affordable Toothache Relief & Treatment Near Me, Yardley",
     "welcome-to-your-dentist-in-yardley": "Welcome to Your Dentist in Yardley",
     "affordable-dentist-in-my-area-yardley": "Affordable Dentist In My Area, Yardley",
+}
+
+# Publish dates set by the user on 21 Dec 2026 (they replace the old site's 6 Dec 2025):
+# newest first, in the blog page's order
+DATES = {
+    "welcome-to-your-dentist-in-yardley": "2026-12-21",
+    "what-to-expect-with-teeth-whitening-in-yardley": "2026-12-20",
+    "affordable-dentist-in-my-area-yardley": "2026-12-18",
+    "affordable-toothache-relief-treatment-near-me-yardley": "2026-12-16",
+    "general-dental-care-near-me-in-yardley": "2026-12-14",
+    "general-dental-exam-in-yardley": "2026-12-12",
+    "preventive-dental-treatments-near-me-in-yardley": "2026-12-10",
+    "natural-looking-dental-crowns-in-yardley": "2026-12-08",
+    "dental-implants-associated-costs-in-yardley": "2026-12-06",
+    "best-candidate-for-dental-implants-in-yardley": "2026-12-04",
+}
+
+# One new paragraph per post (user, 21 Dec 2026), placed after the block that starts with the
+# first text. Facts match the service pages; no prices, so an offer change can't date a post.
+ADDED = {
+    "welcome-to-your-dentist-in-yardley": (
+        "Our practice provides general dentistry services",
+        "We’re open six days a week, including Saturdays, with same-day emergency slots every business day. New here? See [what to expect at your first visit](/patient-information/new-patients/).",
+    ),
+    "what-to-expect-with-teeth-whitening-in-yardley": (
+        "Teeth usually don’t get discolored uniformly",
+        "Our Yardley office uses custom-made trays and a gel you wear at home for about 3 to 4 hours a night, for one to two weeks. If your teeth feel sensitive, tell us.",
+    ),
+    "affordable-dentist-in-my-area-yardley": (
+        "If you’re searching for an [affordable dentist]",
+        "No dental insurance? Ask about our new patient visit and our in-office membership plan, or compare your [insurance and payment options](/patient-information/insurance-payment-options/) before you book.",
+    ),
+    "affordable-toothache-relief-treatment-near-me-yardley": (
+        "Over-the-counter pain relief medication",
+        "If your face is swollen, hold a cold compress against your cheek until you’re seen. For swelling or fever, call us and ask for a [same-day emergency appointment](/emergency-dentistry/).",
+    ),
+    "general-dental-care-near-me-in-yardley": (
+        "Understanding the importance of these treatments",
+        "Between visits, brush twice a day with a soft toothbrush and fluoride toothpaste, and floss once a day. Our [oral hygiene tips](/preventative-care/oral-hygiene/) show you how to do both properly.",
+    ),
+    "general-dental-exam-in-yardley": (
+        "**Medical History Review:**",
+        "Have you had dental X-rays in the past 12 months? Bring them along or tell us when you book, because we can use X-rays from another office if they’re recent enough.",
+    ),
+    "preventive-dental-treatments-near-me-in-yardley": (
+        "By incorporating these treatments",
+        "Some teeth need extra protection. [Dental sealants](/preventative-care/dental-sealants/) cover the grooves of the back teeth, where food gets trapped, and [fluoride treatment](/preventative-care/fluoride/) helps enamel resist decay.",
+    ),
+    "natural-looking-dental-crowns-in-yardley": (
+        "Metal crowns are primarily used",
+        "At our Yardley office, a crown usually takes two visits: one to shape the tooth and fit a temporary crown, and one to adjust and cement the finished crown.",
+    ),
+    "dental-implants-associated-costs-in-yardley": (
+        "The position of the implant site",
+        "Our current implant offer includes a free consultation and second opinion, so you can ask about the full cost before you commit. You’ll find it with our other [special offers](/special-offers/).",
+    ),
+    "best-candidate-for-dental-implants-in-yardley": (
+        "If you’re considering getting a dental implant",
+        "At your evaluation, the dentist reviews your health history and takes X-rays and, where needed, a 3D scan that shows the height and width of the bone.",
+    ),
 }
 
 # Old /services/ links → the new pages (same targets as src/content/redirects.ts)
@@ -100,6 +159,7 @@ FIXES = [
     ("personalized care and -of-the-art treatments", "personalized care and state-of-the-art treatments"),
     ("**Increased Self-esteem: F**eeling", "**Increased Self-esteem:** Feeling"),
     ("The location of the dental practise", "The location of the dental practice"),
+    ('/preventative-care/teeth-cleaning-and-check-ups/)of the mouth', '/preventative-care/teeth-cleaning-and-check-ups/) of the mouth'),
     # Proofreading, 20 Nov 2026
     ('living tooth.Once', 'living tooth. Once'),
     ('staining is known', 'staining are known'),
@@ -151,6 +211,13 @@ def blocks_from(content: str):
     return out
 
 
+def add_paragraph(slug: str, blocks):
+    after, text = ADDED[slug]
+    starts = [i for i, b in enumerate(blocks) if (b.get("p") or b.get("h2") or b["ul"][0]).startswith(after)]
+    assert len(starts) == 1, (slug, after, starts)
+    blocks.insert(starts[0] + 1, {"p": text})
+
+
 def article(slug: str) -> str:
     s = (MIRROR / slug / "index.html").read_text(encoding="utf-8")
     m = re.search(r'<div id="content" class="clearfix">(.*?)<div class="metadata">', s, flags=re.S)
@@ -189,16 +256,16 @@ def meta_description(blocks, limit=155):
 
 
 def main():
-    dates = {p["slug"]: p["date"] for p in json.loads(POSTS_JSON.read_text(encoding="utf-8"))}
     posts = []
     for slug in TOPICS:
         blocks = blocks_from(article(slug))
+        add_paragraph(slug, blocks)
         posts.append(
             {
                 "slug": slug,
                 "title": TITLES[slug],
                 "topic": TOPICS[slug],
-                "date": dates[slug],
+                "date": f"{DATES[slug]}T00:00:00",
                 "excerpt": first_sentence_excerpt(blocks),
                 "description": meta_description(blocks),
                 "blocks": blocks,

@@ -40,6 +40,7 @@ export const mainNav: NavItem[] = [
       { label: "Why Choose Us", href: "/patient-information/why-choose-us/" },
       { label: "Care & Comfort", href: "/patient-information/care-and-comfort/" },
       { label: "Advanced Technology", href: "/patient-information/care-and-comfort/advanced-technology/" },
+      { label: "Blog", href: "/blog/" },
     ],
   },
   { label: "Special Offers", href: "/special-offers/" },
