@@ -22,6 +22,8 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...buildMetadata(homeMeta),
+  // Google Search Console verification (user, 29 Dec 2026): renders <meta name="google-site-verification">.
+  verification: { google: "5-K5fTL09yIPjA1cVxJ4k5oChi3TgSsc8AbwCnEUTW0" },
   // Google Business Profile website verification (user, 14 Dec 2026): homepage <head> only.
   // The second tag was issued for www.radiant-smiles.com; the third and fourth were added by the user on 22 Dec 2026. All are kept.
   other: {
