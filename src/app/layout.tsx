@@ -36,10 +36,12 @@ const MOTION_FLAG = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matc
 
 /**
  * Google Tag Manager (tracking install, 29 Dec 2026). GA4 runs inside the container, so
- * there is no separate gtag.js. Loads only where NEXT_PUBLIC_GTM_ID is set (Vercel
- * Production), so dev and previews send nothing.
+ * there is no separate gtag.js. The container ID is kept here (it isn't secret) and loads
+ * only on Vercel's Production deploy (VERCEL_ENV is set by Vercel), so local dev and
+ * preview links send nothing. NEXT_PUBLIC_GTM_ID, if ever set, overrides it.
  */
-const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+const GTM_ID = "GTM-P287SZ8T";
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID ?? (process.env.VERCEL_ENV === "production" ? GTM_ID : undefined);
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
