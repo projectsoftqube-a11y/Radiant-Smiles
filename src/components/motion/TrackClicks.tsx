@@ -2,11 +2,7 @@
 
 import { useEffect } from "react";
 
-declare global {
-  interface Window {
-    dataLayer?: Record<string, unknown>[];
-  }
-}
+// window.dataLayer is typed by @next/third-parties (Object[]), which loads GTM in the root layout.
 
 /**
  * Conversion events for local SEO measurement (home handoff: call clicks per position,

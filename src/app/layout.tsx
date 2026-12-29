@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "lenis/dist/lenis.css";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
@@ -33,6 +34,13 @@ export const viewport: Viewport = {
  */
 const MOTION_FLAG = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("motion");setTimeout(function(){if(!window.__motionReady)d.classList.remove("motion")},4000)}}catch(e){}`;
 
+/**
+ * Google Tag Manager (tracking install, 29 Dec 2026). GA4 runs inside the container, so
+ * there is no separate gtag.js. Loads only where NEXT_PUBLIC_GTM_ID is set (Vercel
+ * Production), so dev and previews send nothing.
+ */
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The motion flag adds a class to <html> before React loads
@@ -43,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Plain inline script: the parser runs it before the body is painted */}
         <script dangerouslySetInnerHTML={{ __html: MOTION_FLAG }} />
       </head>
+      {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
       <body suppressHydrationWarning>
         <BrandSprite />
         <a href="#main" className={styles.skipLink}>

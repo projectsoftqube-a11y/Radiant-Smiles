@@ -31,7 +31,7 @@ const PATHS: { value: Patient; icon: IconName; text: string }[] = [
   { value: patientOptions[1], icon: "user", text: formFields.paths.new },
 ];
 
-/** Analytics: the event name, which form and the patient type, never any field values */
+/** Analytics: the event name and which form, never any field values */
 function pushEvent(event: string, variant: FormVariant, detail: Record<string, string> = {}) {
   window.dataLayer = window.dataLayer ?? [];
   window.dataLayer.push({ event, form: `appointment_${variant}`, page_path: window.location.pathname, ...detail });
@@ -39,9 +39,6 @@ function pushEvent(event: string, variant: FormVariant, detail: Record<string, s
 
 /** Text fields (checked when you leave them); the service boxes are checked when they change */
 const TEXT_FIELDS: FieldName[] = ["name", "phone", "email", "message"];
-
-/** "new" or "existing" for analytics (no personal details) */
-const patientType = (patient: string) => (patient === patientOptions[1] ? "new" : "existing");
 
 /**
  * The appointment request form (id="appointment-form") on Contact Us and Scheduling (the
@@ -91,7 +88,8 @@ export function AppointmentForm({ variant = "contact" }: { variant?: FormVariant
   useEffect(() => {
     if (state.status === "sent") {
       doneRef.current?.focus();
-      pushEvent(variant === "scheduling" ? "generate_lead" : "form_submit", variant, { patient_type: patientType(patient) });
+      // No patient_type on the success event (tracking install, 29 Dec 2026)
+      pushEvent(variant === "scheduling" ? "generate_lead" : "form_submit", variant);
     }
     if (state.status === "invalid") focusFirstInvalid(state.errors);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per server answer
