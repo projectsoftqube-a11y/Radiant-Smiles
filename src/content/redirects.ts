@@ -49,6 +49,8 @@ export const redirects: { source: string; destination: string }[] = [
   { source: "/services/teeth-whitening/", destination: "/cosmetic-dentistry/teeth-whitening/" },
   { source: "/services/dental-exam/", destination: "/preventative-care/teeth-cleaning-and-check-ups/" },
   { source: "/services/general-dentistry/", destination: "/family-dentistry/" },
+  // Reported 404 on the live site (user, 30 Dec 2026)
+  { source: "/services/veneer-and-cosmetic-dentistry/", destination: "/cosmetic-dentistry/dental-veneers-dentistry/" },
   { source: "/services/", destination: "/patient-information/" },
   { source: "/appointment/", destination: "/patient-information/scheduling/" },
   { source: "/contact/", destination: "/contact-us/" },
